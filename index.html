@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="static/image/pexels-packermann-878141.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="static/style.css/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eden Glory Restoration Churches</title>
+</head>
+<marquee behavior="" direction="">Eden Glory Restoration Churches</marquee>
+
+<style>
+:root {
+    --primary: #2c3e50;
+    --accent: #e67e22;
+    --light: #f4f4f4;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1476900543704-4312b78632f8') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+}
+
+/* SECTION */
+section {
+    padding: 100px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary);
+}
+
+/* ABOUT */
+.about p {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* MINISTRIES */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* EVENTS */
+.event {
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+/* SERMON */
+iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+}
+
+/* CONTACT */
+.contact form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact input, .contact textarea {
+    margin-bottom: 15px;
+    padding: 12px;
+}
+
+.contact button {
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+}
+
+/* FOOTER */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav ul {
+        flex-direction: column;
+        display: none;
+        background: var(--primary);
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>Eden Glory Restoration Churches</h2>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#ministries">Ministries</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#sermon">Sermon</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>Welcome Home</h1>
+        <!-- <p>Sunday Worship Service – 9:30 AM & 11:30 AM</p> -->
+        <button onclick="scrollToSection()">Plan Your Visit</button>
+    </div>
+</div>
+
+<section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Eden Glory Restoration Churches exists to love God, love people, and impact our city through faith, service, and community outreach.</p>
+</section>
+
+<section id="ministries">
+    <h2>Our Ministries</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Glory to Glory</h3>
+            <!-- <p>Safe and exciting learning for children.</p> -->
+        </div>
+        <div class="card">
+            <h3>Youth</h3>
+            <!-- <p>Building faith-centered friendships.</p> -->
+        </div>
+        <div class="card">
+            <h3>Lion of Judah</h3>
+            <p>Dedicated to prayer and support.</p>
+        </div>
+    </div>
+</section>
+
+<section id="events">
+    <h2>Upcoming Event</h2>
+    <div class="event">
+        <h3>Ordination of the church</h3>
+        <p id="countdown"></p>
+    </div>
+</section>
+
+<section id="sermon">
+    <h2>Latest Sermon</h2>
+    <!-- <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" -->
+        allowfullscreen>
+    </iframe>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="return submitForm()">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Eden Glory Restoration Churches| All rights reserved</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("show");
+}
+
+function scrollToSection() {
+    document.getElementById("about").scrollIntoView();
+}
+
+function submitForm() {
+    alert("Message sent successfully!");
+    return false;
+}
+
+// Countdown to event
+const eventDate = new Date("August 1, 2026 10:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    countdown.innerHTML = days + " days remaining";
+
+}, 1000);
+</script>
+
+</body>
+</html>
